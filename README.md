@@ -19,8 +19,7 @@ writing Parquet, and consuming JSON events from Kafka.
 
 - `crypto_sample.csv` — checked-in sample data (2,000 generated trades,
   including some missing values).
-- `main.py` — sample-data generator, batch exercises, and a Kafka streaming
-  exercise.
+- `main.py` — sample-data generator.
 - `crypto_pipeline.py` — a fuller batch and streaming exercise solution.
 - `simple_crypto_pipeline.py` — a standalone Kafka Structured Streaming
   example.
@@ -33,13 +32,14 @@ writing Parquet, and consuming JSON events from Kafka.
 - Apache Spark with PySpark installed
 - For the streaming examples: a reachable Kafka broker and the Spark Kafka
   connector compatible with your Spark and Scala versions
-- For the default batch paths in `main.py` and `crypto_pipeline.py`: access to
-  HDFS containing the configured input file
+- For the default batch path in `crypto_pipeline.py`: access to HDFS containing
+  the configured input file
 
-The batch scripts use `/training/crypto/crypto_sample.csv` as input and write
-aggregated output to `/training/crypto/output/by_exchange`. These are training
-environment paths, not local paths. Update the constants in `main.py` or
-`crypto_pipeline.py` if your environment stores the data elsewhere.
+`crypto_pipeline.py` uses `/training/crypto/crypto_sample.csv` as input and
+writes aggregated output to `/training/crypto/output/by_exchange`. These are
+training environment paths, not local paths. Update `HDFS_INPUT` and
+`HDFS_OUTPUT` in `crypto_pipeline.py` if your environment stores the data
+elsewhere.
 
 ## Run the examples
 
@@ -53,31 +53,29 @@ python main.py setup
 
 ### Batch exercises
 
-The batch path in `main.py` reads from HDFS. Copy the sample CSV to the
-configured HDFS input location, then run:
-
-```bash
-python main.py
-```
-
-Alternatively, edit `HDFS_INPUT` and `HDFS_OUTPUT` in `crypto_pipeline.py` for
-your environment and run:
+Copy the sample CSV to the configured HDFS input location, then run the batch
+exercises:
 
 ```bash
 python crypto_pipeline.py
 ```
 
-The exercise scripts also show the individual DataFrame operations; the fuller
-pipeline scripts are the more convenient starting point for running them.
+To run the Kafka streaming exercise in the same script:
+
+```bash
+python crypto_pipeline.py stream
+```
+
+The exercise scripts also show the individual DataFrame operations.
 
 ### Kafka streaming
 
 Start a Kafka broker at `localhost:9092`, make the `crypto-practice` topic
 available, and publish trade messages as JSON with fields matching the schema
-used by the script. Then start the streaming example:
+used by the script. Then start the streaming example in `crypto_pipeline.py`:
 
 ```bash
-python main.py stream
+python crypto_pipeline.py stream
 ```
 
 `simple_crypto_pipeline.py` is another streaming example and configures a
